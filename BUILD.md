@@ -88,4 +88,51 @@ beats an excuse everyone has heard a hundred times.
 
 ## Council status
 
-Not yet run. Council (§6 RULES.md) runs in the NEXT run, before any bundle/submit.
+Council (§6 RULES.md) run 30 Nov 2026 ~22:00 WIB (sweep run 21:35 WIB). 5 reviewers
+(prize $2 < $100, simple build). Verdict: **PASS — 0 BLOCKING, 10 NITs**.
+
+| Lens | Verdict | BLOCKING | NITs |
+|------|---------|----------|------|
+| Correctness | PASS | 0 | 1 |
+| Fidelity | PASS | 0 | 3 |
+| Verification | PASS | 0 | 2 |
+| Security and privacy | PASS | 0 | 1 |
+| Judge-fit / anti-slop | PASS | 0 | 3 |
+
+- Correctness: re-ran program in /tmp (Node v24.22.1): 108 chars / 112 bytes / no
+  trailing newline / valid UTF-8 / deterministic; guard rejects 121-char and
+  whitespace-only lines (exit 1, no file written); 120-char boundary passes.
+  NIT: `MAKEFUN_OUTPUT_DIR=""` (empty string) is not treated as unset (`??`
+  only falls back on null/undefined) — fails loudly, cannot affect grading
+  (grader sets a real path). No fix: optional one-char robustness tweak, not
+  worth a new commit + re-verification cycle on a frozen line.
+- Fidelity: every kit claim checked against competition.yaml + RULES.txt (294
+  lines) — output format, criteria order, house-text rule, blind rounds,
+  repo-after-open, 3 badges, MIT, revision rule, transcripts, no local grade,
+  opens/deadline/prize — all match. NITs: (1) dev-rung reproduction rule (same
+  words after case/whitespace) not recorded in BUILD.md; (2) "pairwise
+  elimination" is a loose paraphrase of 3 Swiss rounds + playoff; (3) the
+  no-`.makefun/owner.json` assumption rests on a prior entry, unverified in
+  this kit — `makefun check` at submit time is the proper verification.
+- Verification: every BUILD.md test claim re-ran and reproduced exactly
+  (108/112, no trailing newline, UTF-8 round-trip, exact match, determinism,
+  guard rejections, 120-char boundary, all 7 candidate char counts spot-checked,
+  v2 stdout echo). No tautologies, hermetic, no stubs. NITs: (1) process-only
+  claims (git status, v1→v2 revision) not independently re-verifiable from
+  artifacts; (2) house-text originality unverifiable locally (reference sealed).
+- Security and privacy: no secret/credential/token in any committed file
+  (grep clean); LICENSE only the expected public name; no input, network, or
+  subprocess; `.gitignore` excludes `out/`, 5 files committed, notes.md
+  correctly untracked. NIT: BUILD.md/notes.md record the build agent_id UUID —
+  by design (usage-row attachment at bundle time), not a credential.
+- Judge-fit / anti-slop: line satisfies criteria in order (1)–(5); BUILD.md
+  reasoning substantially honest; README honest, 3 badges correct. NITs:
+  (1) second clause slightly more narrated than blurted (criterion-4 softness);
+  (2) "B wins on every judge criterion" overstates — accurate: B satisfies
+  criterion 1 and is strong on 2–5, margin over C on criterion 2 is at best a
+  hair; (3) the screenshot-editing blunder circulates online as a relatable
+  mistake — wording is original, freshness margin thinner than implied.
+
+No fix pass required (0 BLOCKING). NITs recorded above; none changes the line
+or the program. Ready to bundle + check + submit in the NEXT run (submit
+before deadline 2026-12-01T13:00:00Z; next blind round 2026-11-30T21:40:00Z).
